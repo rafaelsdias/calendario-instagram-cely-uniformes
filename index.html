@@ -5,61 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Aprovação de posts</title>
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="img/avatar.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/200.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/poppins@5/700.css">
 <script>
-/* =====================================================================
-   EDITE AQUI A CADA MÊS
-   - CONFIG: dados do perfil, prazo e endereço da planilha (scriptUrl)
-   - POSTS: um bloco por post. Ao corrigir um post, aumente "versao"
-     (a aprovação volta a ficar pendente para a nova versão).
-   ===================================================================== */
-const CONFIG = {
-  usuario: "uniformescely",
-  nome: "Cely Uniformes",
-  bio: ["Uniforme e material escolar", "Feito na nossa fábrica, desde 1978", "Vem pra loja Cely do seu bairro 💙"],
-  seguidores: "6,5 mil",
-  avatar: "img/avatar.png",
-  periodo: "Dezembro de 2026",
-  prazo: "até hoje, 28/12, às 16h",
-  // Cole aqui o endereço do Apps Script (passo a passo no arquivo COMO-PUBLICAR.md).
-  // Enquanto estiver vazio, a página funciona em modo de teste (respostas só neste aparelho).
-  scriptUrl: "https://script.google.com/macros/s/AKfycbw8-c_yh9ntXvmtBhU-6TZvvjxvBgpdoiw4vLRnXVAIXIAvm8DYeyf2-0BJKmYOyNCHmA/exec",
-  chave: "cely-aprovacao",
-  equipe: "Rafael Dias"
-};
-
-const POSTS = [
-  {
-    id: "kit-escolar-como-usar",
-    tipo: "feed",
-    formato: "Carrossel",
-    data: "2026-12-28", hora: "17:00",
-    fixado: true,
-    versao: 1,
-    imagens: ["img/kit-1.jpg","img/kit-2.jpg","img/kit-3.jpg","img/kit-4.jpg","img/kit-5.jpg","img/kit-6.jpg","img/kit-7.jpg","img/kit-8.jpg"],
-    legenda: "Salva esse post pra ter o passo a passo sempre à mão! 📌\n\nO app do crédito mudou de nome: agora é Kit Escolar São Paulo (antigo DuePay). Arrasta pro lado que a gente mostra tudo, do download até o pagamento na loja.\n\nEm 2027, o crédito de uniforme e material vale até 31/08/2027. Não vira dinheiro, então aproveita pra usar tudo.\n\nFicou com dúvida? Vem na loja Cely do seu bairro que a gente te ajuda. 💙\n\n#KitEscolar #UniformeEscolar #KitEscolarSãoPaulo #CelyUniformes"
-  },
-  {
-    id: "credito-liberou-card",
-    tipo: "feed",
-    formato: "Card",
-    data: "2026-12-28", hora: "18:00",
-    versao: 1,
-    imagens: ["img/liberou-card.jpg"],
-    legenda: "O crédito do Kit Escolar 2027 liberou! 🎉 Uniforme e material já estão disponíveis no app Kit Escolar São Paulo (antigo DuePay), no CPF do responsável. Vale até 31/08/2027.\n\nDúvida de como usar? O passo a passo está no post fixado. E se preferir, vem na loja Cely do seu bairro que a gente te ajuda."
-  },
-  {
-    id: "credito-liberou-story",
-    tipo: "story",
-    formato: "Story",
-    data: "2026-12-28", hora: "18:00",
-    versao: 1,
-    imagens: ["img/liberou-story.jpg"],
-    legenda: ""
-  }
-];
+/* Gerado pela skill aprovacao-de-posts. Não edite à mão: mude o posts.json e rode o montador. */
+const CONFIG = {"usuario": "uniformescely", "nome": "Cely Uniformes", "bio": ["Uniforme e material escolar", "Feito na nossa fábrica, desde 1978", "Vem pra loja Cely do seu bairro 💙"], "seguidores": "6,5 mil", "avatar": "avatar.jpg", "scriptUrl": "https://script.google.com/macros/s/AKfycbw8-c_yh9ntXvmtBhU-6TZvvjxvBgpdoiw4vLRnXVAIXIAvm8DYeyf2-0BJKmYOyNCHmA/exec", "chave": "cely-aprovacao", "equipe": "Rafael Dias", "prazoHoras": 48, "prazo": "hoje, 29/12, às 17h"};
+const POSTS = [{"id": "12-31-crd-cly", "tipo": "feed", "formato": "Card", "data": "2026-12-31", "hora": "12:00", "legenda": "Que o ano novo chegue leve, com saúde, abraço apertado e muita história boa pra ouvir na saída da escola.\n\nObrigada por deixar a Cely fazer parte da rotina da sua casa. Desde 1978, cada peça que sai da nossa fábrica é feita pensando em quem vai vestir.\n\nBoas festas e um feliz 2027, Cely Lovers! 💙\n\n#FelizAnoNovo #Feliz2027 #CelyLovers #UniformeEscolar #CelyUniformes", "versao": 1, "midias": [{"src": "media/12-31-crd-cly-v1-1.jpg"}]}, {"id": "12-30-car-cly", "tipo": "feed", "formato": "Carrossel", "data": "2026-12-30", "hora": "12:00", "legenda": "O SMS do app Kit Escolar São Paulo (antigo DuePay) não chegou? Calma, tem muita mãe passando por isso.\n\nArrasta pro lado e vê o que fazer. Se precisar ligar, o suporte é 0800 003 8400: digita 2, depois 4. Atende de segunda a sexta, das 7h às 19h, e sábado, das 7h às 13h.\n\nJá conseguiu entrar? Conta aqui o que deu certo pra ajudar outra mãe. 💙\n\n#KitEscolar #KitEscolarSãoPaulo #UniformeEscolar #CelyUniformes", "versao": 1, "midias": [{"src": "media/12-30-car-cly-v1-1.jpg"}, {"src": "media/12-30-car-cly-v1-2.jpg"}, {"src": "media/12-30-car-cly-v1-3.jpg"}, {"src": "media/12-30-car-cly-v1-4.jpg"}, {"src": "media/12-30-car-cly-v1-5.jpg"}]}, {"id": "12-29-crd-cly", "tipo": "feed", "formato": "Card", "data": "2026-12-29", "hora": "18:00", "legenda": "Quanto vale o crédito do Kit Escolar em 2027? Salva esse post e já confere a etapa do seu filho. 📌\n\nO crédito de uniforme é de R$ 504,14 para as roupas e mais R$ 85,80 para o tênis. O de material escolar muda conforme a etapa: tá tudo na imagem.\n\nOs dois já estão no app Kit Escolar São Paulo (antigo DuePay) e valem até 31/08/2027. Não vira dinheiro, então aproveita pra usar tudo.\n\nVem na loja Cely do seu bairro que a gente te ajuda a montar o kit. 💙\n\n#KitEscolar #KitEscolarSãoPaulo #UniformeEscolar #MaterialEscolar #CelyUniformes", "versao": 1, "midias": [{"src": "media/12-29-crd-cly-v1-1.jpg"}]}, {"id": "credito-liberou-card", "tipo": "feed", "formato": "Card", "data": "2026-12-28", "hora": "18:00", "legenda": "O crédito do Kit Escolar 2027 liberou! 🎉 Uniforme e material já estão disponíveis no app Kit Escolar São Paulo (antigo DuePay), no CPF do responsável. Vale até 31/08/2027.\n\nDúvida de como usar? O passo a passo está no post fixado. E se preferir, vem na loja Cely do seu bairro que a gente te ajuda.", "versao": 1, "midias": [{"src": "media/credito-liberou-card-v1-1.jpg"}]}, {"id": "kit-escolar-como-usar", "tipo": "feed", "formato": "Carrossel", "data": "2026-12-28", "hora": "17:00", "legenda": "Salva esse post pra ter o passo a passo sempre à mão! 📌\n\nO app do crédito mudou de nome: agora é Kit Escolar São Paulo (antigo DuePay). Arrasta pro lado que a gente mostra tudo, do download até o pagamento na loja.\n\nEm 2027, o crédito de uniforme e material vale até 31/08/2027. Não vira dinheiro, então aproveita pra usar tudo.\n\nFicou com dúvida? Vem na loja Cely do seu bairro que a gente te ajuda. 💙\n\n#KitEscolar #UniformeEscolar #KitEscolarSãoPaulo #CelyUniformes", "fixado": true, "versao": 1, "midias": [{"src": "media/kit-escolar-como-usar-v1-1.jpg"}, {"src": "media/kit-escolar-como-usar-v1-2.jpg"}, {"src": "media/kit-escolar-como-usar-v1-3.jpg"}, {"src": "media/kit-escolar-como-usar-v1-4.jpg"}, {"src": "media/kit-escolar-como-usar-v1-5.jpg"}, {"src": "media/kit-escolar-como-usar-v1-6.jpg"}, {"src": "media/kit-escolar-como-usar-v1-7.jpg"}, {"src": "media/kit-escolar-como-usar-v1-8.jpg"}]}, {"id": "12-31-sto-cly", "tipo": "story", "formato": "Story", "data": "2026-12-31", "hora": "12:00", "legenda": "", "versao": 1, "midias": [{"src": "media/12-31-sto-cly-v1-1.mp4", "capa": "media/12-31-sto-cly-v1-1-capa.jpg", "tipo": "video"}]}, {"id": "12-30-sto-cly", "tipo": "story", "formato": "Story", "data": "2026-12-30", "hora": "12:00", "legenda": "", "versao": 1, "midias": [{"src": "media/12-30-sto-cly-v1-1.jpg"}]}, {"id": "credito-liberou-story", "tipo": "story", "formato": "Story", "data": "2026-12-28", "hora": "18:00", "legenda": "", "versao": 1, "midias": [{"src": "media/credito-liberou-story-v1-1.jpg"}]}];
 </script>
 <style>
 :root{--bg:#fff;--txt:#000;--muted:#737373;--line:#dbdbdb;--soft:#efefef;--blue:#0095f6;--red:#ff3040;--green:#16a34a;--orange:#e8890c}
@@ -114,6 +67,7 @@ img{display:block}
 .tile:hover img{transform:scale(1.02)}
 .ico{position:absolute;top:8px;right:8px;width:20px;height:20px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 .ico.pin{right:auto;left:8px}
+.dur{position:absolute;left:8px;top:8px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .badge{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;padding:4px 8px 4px 6px;border-radius:99px;background:rgba(255,255,255,.95);box-shadow:0 1px 3px rgba(0,0,0,.25)}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--red)}
 .badge.ok i{background:var(--green)} .badge.aj i{background:var(--orange)}
@@ -138,8 +92,8 @@ footer{padding:40px 16px 60px;text-align:center;color:var(--muted);font-size:12p
 .media{position:relative;background:#000}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
-.track img{flex:none;width:100%;scroll-snap-align:center;aspect-ratio:4/5;object-fit:contain;background:#000}
-.media.story .track img{aspect-ratio:9/16}
+.track img,.track video{flex:none;width:100%;scroll-snap-align:center;aspect-ratio:4/5;object-fit:contain;background:#000}
+.media.vert .track img,.media.vert .track video{aspect-ratio:9/16}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .arrow.l{left:10px}.arrow.r{right:10px}
 .arrow[hidden]{display:none}
@@ -202,7 +156,7 @@ footer{padding:40px 16px 60px;text-align:center;color:var(--muted);font-size:12p
   .card.storycard{max-width:860px;grid-template-columns:minmax(0,420px) minmax(340px,1fr)}
   .mhead{grid-column:2;grid-row:1}
   .mediawrap{grid-column:1;grid-row:1 / span 2;background:#000;display:flex;flex-direction:column;justify-content:center;min-height:0}
-  .track img{max-height:calc(100vh - 90px)}
+  .track img,.track video{max-height:calc(100vh - 90px)}
   .panel{grid-column:2;grid-row:2;overflow-y:auto}
   .dots{background:#000;padding-bottom:10px}
   .profile{grid-template-columns:auto 1fr;padding:30px 40px 10px;gap:20px 60px}
@@ -263,7 +217,8 @@ const ICON = {
   bubble:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.5 2.9 6.1L4 21.5l4.4-2c1.1.4 2.3.6 3.6.6 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg>',
   close:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   left:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
-  right:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>'
+  right:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>',
+  reels:'<svg class="ico" viewBox="0 0 24 24" fill="#fff"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm6 6.2v5.6l5-2.8z"/></svg>'
 };
 const DIAS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const MESES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
@@ -284,6 +239,21 @@ function fmtTs(ts){
 }
 const initials = n => String(n||"?").trim().split(/\s+/).slice(0,2).map(s => s.charAt(0).toUpperCase()).join("") || "?";
 const keyOf = p => p.id + "@" + (p.versao || 1);
+const midias = p => p.midias || (p.imagens || []).map(src => ({ src }));
+const ehVideo = m => m.tipo === "video" || /\.(mp4|webm|mov)$/i.test(m.src || "");
+const capaDe = m => ehVideo(m) ? (m.capa || "") : m.src;
+const vertical = p => p.tipo === "story" || /reels/i.test(p.formato || "");
+function dataHora(p){ const [y,m,d] = p.data.split("-").map(Number); const [h,mi] = (p.hora || "12:00").split(":").map(Number); return new Date(y, m-1, d, h || 0, mi || 0); }
+function prazoTxt(){
+  if (CONFIG.prazo) return "até " + CONFIG.prazo;
+  const pend = POSTS.filter(p => statusOf(p).status !== "aprovado").map(dataHora).sort((a,b) => a - b);
+  if (!pend.length) return "";
+  const lim = new Date(pend[0].getTime() - (CONFIG.prazoHoras || 48) * 3600000);
+  if (lim < new Date()) return "o quanto antes";
+  const dia = DIAS[lim.getDay()];
+  return "até " + dia + ", " + String(lim.getDate()).padStart(2,"0") + "/" + String(lim.getMonth()+1).padStart(2,"0") + ", às " + lim.getHours() + "h" + (lim.getMinutes() ? String(lim.getMinutes()).padStart(2,"0") : "");
+}
+function pausarVideos(){ document.querySelectorAll("#card video").forEach(v => { try{ v.pause(); }catch(e){} }); }
 
 /* ---------- estado ---------- */
 const params = new URLSearchParams(location.search);
@@ -361,13 +331,13 @@ function render(){
   if (pend.length) {
     const txt = pend.length === 1 ? "1 post aguardando aprovação" : pend.length + " posts aguardando aprovação";
     $("#banner").innerHTML = '<div class="banner"><span class="dot"></span><div class="t"><b>' + esc(txt) + '</b><span>' +
-      (aj ? esc(aj + (aj === 1 ? " com ajuste pedido · " : " com ajustes pedidos · ")) : "") + "Prazo " + esc(CONFIG.prazo) +
+      (aj ? esc(aj + (aj === 1 ? " com ajuste pedido · " : " com ajustes pedidos · ")) : "") + (prazoTxt() ? "Prazo " + esc(prazoTxt()) : "Responda quando puder") +
       '</span></div><button id="verPend">Ver</button></div>';
     $("#verPend").onclick = () => { filtro = "pendentes"; if (!pendentes(tab).length) tab = tab === "feed" ? "story" : "feed"; render(); document.querySelector(".tabs").scrollIntoView({ behavior: "smooth" }); };
   } else {
-    $("#banner").innerHTML = '<div class="banner ok"><span class="dot"></span><div class="t"><b>Tudo aprovado. Obrigado!</b><span>' + esc(CONFIG.periodo) + '</span></div></div>';
+    $("#banner").innerHTML = '<div class="banner ok"><span class="dot"></span><div class="t"><b>Tudo aprovado. Obrigado!</b><span>Os próximos posts aparecem aqui.</span></div></div>';
   }
-  $("#progress").innerHTML = '<div class="bar"><i style="width:' + (total ? Math.round(ok/total*100) : 0) + '%"></i></div><small>' + ok + " de " + total + " aprovados · " + esc(CONFIG.periodo) + "</small>";
+  $("#progress").innerHTML = '<div class="bar"><i style="width:' + (total ? Math.round(ok/total*100) : 0) + '%"></i></div><small>' + ok + " de " + total + " aprovados</small>";
   const cf = $("#cFeed"), cs = $("#cStory");
   cf.hidden = !pf; cf.textContent = pf; cs.hidden = !ps; cs.textContent = ps;
   document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
@@ -387,8 +357,8 @@ function render(){
     const s = statusOf(p).status, n = naoLidos(p);
     const badge = s === "aprovado" ? '<span class="badge ok"><i></i>Aprovado</span>' : s === "ajuste" ? '<span class="badge aj"><i></i>Ajuste</span>' : '<span class="badge"><i></i>Aprovar</span>';
     return '<button class="tile" data-id="' + esc(p.id) + '" aria-label="' + esc(p.formato + " de " + quando(p)) + '">' +
-      '<img loading="lazy" src="' + esc(p.imagens[0]) + '" alt="">' +
-      (p.imagens.length > 1 ? ICON.carousel : "") + (p.fixado ? ICON.pin : "") +
+      '<img loading="lazy" src="' + esc(capaDe(midias(p)[0])) + '" alt="">' +
+      (midias(p).length > 1 ? ICON.carousel : (ehVideo(midias(p)[0]) ? ICON.reels : "")) + (p.fixado ? ICON.pin : "") +
       (isNovo(p) ? '<span class="new">Novo' + ((p.versao||1) > 1 ? " · v" + p.versao : "") + "</span>" : "") +
       badge + (n ? '<span class="cm">' + ICON.bubble + n + "</span>" : "") + "</button>";
   }).join("");
@@ -398,23 +368,25 @@ document.querySelectorAll(".tab").forEach(b => b.onclick = () => { tab = b.datas
 
 /* ---------- modal do post ---------- */
 function abrir(id, slide){
+  pausarVideos();
   const p = POSTS.find(x => x.id === id); if (!p) return;
   aberto = { id, slide: slide || 0, lamManual: false, legendaAberta: false };
   const ab = store.get("abertos", {}); ab[keyOf(p)] = Date.now(); store.set("abertos", ab);
   const v = vistos(); v[p.id] = Date.now(); store.set("vistos", v);
   const card = $("#card");
   card.className = "card" + (p.tipo === "story" ? " storycard" : "");
-  const multi = p.imagens.length > 1;
+  const mm = midias(p);
+  const multi = mm.length > 1;
   const stories = POSTS.filter(x => x.tipo === "story");
   const si = stories.indexOf(p);
   card.innerHTML =
     '<div class="mhead"><img src="' + esc(CONFIG.avatar) + '" alt=""><div class="who"><b>' + esc(CONFIG.usuario) + '</b><small>' + esc(p.formato + (p.fixado ? " fixado" : "")) + '</small></div><button class="x" id="mClose" aria-label="Fechar">' + ICON.close + "</button></div>" +
-    '<div class="mediawrap"><div class="media' + (p.tipo === "story" ? " story" : "") + '">' +
+    '<div class="mediawrap"><div class="media' + (vertical(p) ? " vert" : "") + '">' +
       (p.tipo === "story" && stories.length ? '<div class="sbars">' + stories.map((x,i) => '<i class="' + (i <= si ? "on" : "") + '"></i>').join("") + "</div>" : "") +
-      '<div class="track" id="track">' + p.imagens.map((src,i) => '<img src="' + esc(src) + '" alt="' + esc(p.formato + " " + (i+1)) + '">').join("") + "</div>" +
+      '<div class="track" id="track">' + mm.map((m,i) => ehVideo(m) ? '<video src="' + esc(m.src) + '"' + (m.capa ? ' poster="' + esc(m.capa) + '"' : "") + ' controls playsinline preload="metadata"></video>' : '<img src="' + esc(m.src) + '" alt="' + esc(p.formato + " " + (i+1)) + '">').join("") + "</div>" +
       (multi ? '<span class="slideno" id="slideNo"></span><button class="arrow l" id="aL" aria-label="Anterior">' + ICON.left + '</button><button class="arrow r" id="aR" aria-label="Próxima">' + ICON.right + "</button>" : "") +
       (p.tipo === "story" && stories.length > 1 ? '<button class="tapzone l" id="tzL" aria-label="Story anterior"></button><button class="tapzone r" id="tzR" aria-label="Próximo story"></button>' : "") +
-    "</div>" + (multi ? '<div class="dots" id="dots">' + p.imagens.map(() => "<i></i>").join("") + "</div>" : "") + "</div>" +
+    "</div>" + (multi ? '<div class="dots" id="dots">' + mm.map(() => "<i></i>").join("") + "</div>" : "") + "</div>" +
     '<div class="panel" id="panel"></div>';
   $("#modal").classList.add("open");
   document.body.style.overflow = "hidden";
@@ -435,21 +407,23 @@ function abrir(id, slide){
 }
 function irSlide(i, instant){
   const p = POSTS.find(x => x.id === aberto.id); if (!p) return;
-  i = Math.max(0, Math.min(p.imagens.length - 1, i));
+  i = Math.max(0, Math.min(midias(p).length - 1, i));
+  if (i !== aberto.slide) pausarVideos();
   aberto.slide = i;
   const tr = $("#track");
   tr.scrollTo({ left: i * tr.clientWidth, behavior: instant ? "auto" : "smooth" });
   marcaSlide();
 }
 function marcaSlide(){
-  const p = POSTS.find(x => x.id === aberto.id); if (!p || p.imagens.length < 2) return;
+  const p = POSTS.find(x => x.id === aberto.id); if (!p || midias(p).length < 2) return;
   const i = aberto.slide;
   document.querySelectorAll("#dots i").forEach((d,k) => d.classList.toggle("on", k === i));
-  const n = $("#slideNo"); if (n) n.textContent = (i+1) + "/" + p.imagens.length;
-  $("#aL").hidden = i === 0; $("#aR").hidden = i === p.imagens.length - 1;
+  const n = $("#slideNo"); if (n) n.textContent = (i+1) + "/" + midias(p).length;
+  $("#aL").hidden = i === 0; $("#aR").hidden = i === midias(p).length - 1;
   const sel = $("#lamSel"); if (sel && !aberto.lamManual) sel.value = String(i+1);
 }
 function fechar(){
+  pausarVideos();
   $("#modal").classList.remove("open");
   document.body.style.overflow = "";
   aberto = null;
@@ -470,14 +444,15 @@ function renderPanel(first){
   const draft = $("#cmtIn") ? $("#cmtIn").value : "";
   const hadFocus = document.activeElement && document.activeElement.id === "cmtIn";
   const st = statusOf(p);
-  const multi = p.imagens.length > 1;
+  const mm = midias(p);
+  const multi = mm.length > 1;
   const nome = st.status === "aprovado" ? "Aprovado" : st.status === "ajuste" ? "Ajuste pedido" : "Aguardando sua aprovação";
   const cls = st.status === "aprovado" ? " ok" : st.status === "ajuste" ? " aj" : "";
-  const sub = st.nome ? "por " + st.nome + " · " + fmtTs(st.ts) : "Prazo " + CONFIG.prazo;
+  const sub = st.nome ? "por " + st.nome + " · " + fmtTs(st.ts) : (prazoTxt() ? "Prazo " + prazoTxt() : "");
   const cm = comentsOf(p);
   panel.innerHTML =
-    '<div class="when"><span class="tag">' + esc(quando(p)) + '</span><span class="tag">' + esc(p.formato + (multi ? " · " + p.imagens.length + " lâminas" : "")) + "</span>" + ((p.versao||1) > 1 ? '<span class="tag v">Versão ' + p.versao + "</span>" : "") + "</div>" +
-    (p.legenda ? '<div><div class="caption' + (aberto.legendaAberta ? "" : " clamp") + '" id="cap"><b>' + esc(CONFIG.usuario) + "</b> " + esc(aberto.legendaAberta ? p.legenda : p.legenda.replace(/\s*\n+\s*/g, " ")) + '</div><button class="more" id="capMore"' + (aberto.legendaAberta ? " hidden" : "") + ">mais</button></div>" : '<div class="caption" style="color:var(--muted)">Story sem legenda.</div>') +
+    '<div class="when"><span class="tag">' + esc(quando(p)) + '</span><span class="tag">' + esc(p.formato + (multi ? " · " + mm.length + " lâminas" : "")) + "</span>" + ((p.versao||1) > 1 ? '<span class="tag v">Versão ' + p.versao + "</span>" : "") + "</div>" +
+    (p.legenda ? '<div><div class="caption' + (aberto.legendaAberta ? "" : " clamp") + '" id="cap"><b>' + esc(CONFIG.usuario) + "</b> " + esc(aberto.legendaAberta ? p.legenda : p.legenda.replace(/\s*\n+\s*/g, " ")) + '</div><button class="more" id="capMore"' + (aberto.legendaAberta || (p.legenda.length < 90 && !/\n/.test(p.legenda)) ? " hidden" : "") + ">mais</button></div>" : '<div class="caption" style="color:var(--muted)">Story sem legenda.</div>') +
     '<div class="statusbox' + cls + '"><div class="st"><i></i>' + esc(nome) + "</div><small>" + esc(sub) + "</small>" +
       (st.status === "pendente" ? '<div class="acts"><button class="btn pri" id="bOk">Aprovar</button><button class="btn sec" id="bAj">Pedir ajuste</button></div>' :
         '<div class="acts">' + (st.status === "ajuste" ? '<button class="btn pri" id="bOk">Aprovar</button>' : "") + '<button class="btn link" id="bUndo">Mudar resposta</button></div>') +
@@ -487,7 +462,7 @@ function renderPanel(first){
         : '<div style="color:var(--muted);font-size:13px">Nenhum comentário ainda.</div>') +
     "</div>" +
     '<div class="form">' +
-      (multi ? '<label class="about">Sobre <select id="lamSel"><option value="0">o post todo</option>' + p.imagens.map((_,i) => '<option value="' + (i+1) + '">a lâmina ' + (i+1) + "</option>").join("") + "</select></label>" : "") +
+      (multi ? '<label class="about">Sobre <select id="lamSel"><option value="0">o post todo</option>' + mm.map((_,i) => '<option value="' + (i+1) + '">a lâmina ' + (i+1) + "</option>").join("") + "</select></label>" : "") +
       '<div class="row"><textarea id="cmtIn" rows="1" maxlength="1500" placeholder="' + (st.status === "ajuste" ? "Conte o que precisa mudar…" : "Adicione um comentário…") + '"></textarea><button class="send" id="cmtSend" disabled>Publicar</button></div>' +
     "</div>";
 
@@ -531,7 +506,7 @@ async function mudarStatus(p, status){
   if (!LOCAL) state.aprov.push({ ts: new Date().toISOString(), post: p.id, versao: p.versao || 1, status, nome });
   render(); renderPanel(false);
   try{
-    await api({ acao: "status", post: p.id, versao: p.versao || 1, status, nome });
+    await api({ acao: "status", post: p.id, rotulo: p.formato + " de " + quando(p), versao: p.versao || 1, status, nome });
     toast(status === "aprovado" ? "Post aprovado ✓" : status === "ajuste" ? "Ajuste pedido. Conte nos comentários o que mudar." : "Resposta desfeita");
     if (status === "ajuste") setTimeout(() => { const t = $("#cmtIn"); if (t) t.focus(); }, 80);
   }catch(e){ state.aprov = antes; toast("Não deu para salvar. Confira a internet e tente de novo."); }
@@ -544,7 +519,7 @@ async function comentar(p){
   salvando = true;
   const sel = $("#lamSel");
   const lamina = sel ? Number(sel.value) : 0;
-  const c = { acao: "comentario", id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), post: p.id, versao: p.versao || 1, lamina, nome, texto, equipe: souEquipe() };
+  const c = { acao: "comentario", id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), post: p.id, rotulo: p.formato + " de " + quando(p), versao: p.versao || 1, lamina, nome, texto, equipe: souEquipe() };
   const antes = state.coments.slice();
   if (!LOCAL) state.coments.push({ ts: new Date().toISOString(), id: c.id, post: c.post, versao: c.versao, lamina, nome, texto, equipe: c.equipe });
   ta.value = "";
