@@ -1,0 +1,34 @@
+name: Avisar cliente
+# Avisa os celulares deste cliente quando sobem posts novos. A lista é só deste repositório e desta planilha.
+on:
+  push:
+    branches: [main]
+    paths: [index.html]
+  workflow_dispatch:
+    inputs:
+      para:
+        description: "Teste: quem recebe"
+        type: choice
+        options: [equipe, todos]
+        default: equipe
+permissions:
+  contents: read
+concurrency:
+  group: avisar
+  cancel-in-progress: false
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --no-audit --no-fund web-push@3.6.7
+      - run: node .github/aviso/enviar.mjs
+        env:
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          ANTES: ${{ github.event.before }}
+          EVENTO: ${{ github.event_name }}
+          PARA: ${{ inputs.para }}
