@@ -648,6 +648,24 @@ convite();
 render();
 carregar();
 setInterval(() => { if (!document.hidden) carregar(); }, 30000);
+
+/* Voltou para o app: se subiu versão nova da página, recarrega sozinho (sem interromper quem está com um post aberto ou escrevendo). */
+const versaoDe = t => { const c = t.match(/^const CONFIG = (.*);\s*$/m), p = t.match(/^const POSTS = (.*);\s*$/m); return c && p ? c[1] + p[1] : ""; };
+const minhaVersao = versaoDe([...document.scripts].map(x => x.textContent).join("\n"));
+let vendo = false, viEm = 0;
+const livre = () => !aberto && !document.querySelector(".modal.open,.namebox.open") && ![...document.querySelectorAll("textarea")].some(x => x.value.trim());
+async function novidade(){
+  if (LOCAL || vendo || document.hidden || !livre() || Date.now() - viEm < 5000) return;
+  vendo = true; viEm = Date.now();
+  try {
+    const r = await fetch(location.pathname + "?t=" + Date.now(), { cache: "no-store" }), v = r.ok ? versaoDe(await r.text()) : "";
+    if (v && minhaVersao && v !== minhaVersao && livre() && sessionStorage.getItem("recarga") !== v) { sessionStorage.setItem("recarga", v); location.reload(); }
+  } catch(e) { /* sem internet: tenta na próxima */ }
+  vendo = false;
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { carregar(); novidade(); } });
+addEventListener("pageshow", novidade);
+setInterval(novidade, 120000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) carregar(); });
 })();
 </script>
