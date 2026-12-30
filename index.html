@@ -310,7 +310,7 @@ function naoLidos(p){
   const v = vistos()[p.id] || 0;
   return comentsOf(p).filter(c => new Date(c.ts).getTime() > v && c.nome !== meuNome).length;
 }
-const isNovo = p => !store.get("abertos", {})[keyOf(p)];
+const isNovo = p => (carregou || LOCAL) && statusOf(p).status === "pendente" && !store.get("abertos", {})[keyOf(p)];   // só nos que esperam resposta
 const pendentes = t => POSTS.filter(p => (!t || p.tipo === t) && statusOf(p).status !== "aprovado");
 
 /* ---------- servidor ---------- */
