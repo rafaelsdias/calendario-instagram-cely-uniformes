@@ -160,6 +160,19 @@ footer{padding:40px 16px 60px;text-align:center;color:var(--muted);font-size:12p
 .form .send:disabled{opacity:.4}
 .namebox{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px}
 .namebox.open{display:flex}
+#boas{align-items:flex-end;padding:0;outline:0}
+#boas .in{max-width:480px;border-radius:22px 22px 0 0;padding:28px 24px calc(18px + env(safe-area-inset-bottom));text-align:center;animation:sobe .28s ease-out}
+@keyframes sobe{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){#boas .in{animation:none}}
+#boas img{width:76px;height:76px;border-radius:18px;margin:0 auto 14px;display:block}
+#boas h3{font-size:20px;line-height:1.25;margin-bottom:6px}
+#boas p{font-size:15px;line-height:1.4;margin-bottom:20px}
+#boas ul{list-style:none;text-align:left;margin:0 0 22px;padding:0;display:grid;gap:14px}
+#boas li{display:flex;gap:12px;font-size:14px;line-height:1.4;color:var(--muted)}
+#boas li i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);color:#000;font-size:13px;font-weight:600;line-height:26px;font-style:normal;text-align:center}
+#boas li b{display:block;color:#000;font-size:15px}
+#boas button{width:100%;font-size:15px;min-height:46px}
+#boas .nao{background:none;border:0;color:#5e5e5e;font-family:inherit;margin-top:4px}
 .namebox .in{background:#fff;border-radius:16px;padding:22px;width:100%;max-width:360px}
 .namebox h3{font-size:17px;margin-bottom:4px}
 .namebox p{color:var(--muted);font-size:13px;margin-bottom:14px}
@@ -216,6 +229,7 @@ footer{padding:40px 16px 60px;text-align:center;color:var(--muted);font-size:12p
   <input id="nameIn" maxlength="40" autocomplete="given-name" placeholder="Seu nome">
   <button class="btn pri" id="nameOk" style="width:100%">Continuar</button>
 </div></div>
+<div class="namebox" id="boas" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="boasT"><div class="in"></div></div>
 <div class="namebox" id="comobox"><div class="in"><h3 id="comoT"></h3><ol id="comoL"></ol><button class="btn pri" id="comoOk" style="width:100%">Entendi</button></div></div>
 <div class="toast" id="toast"></div>
 
@@ -640,8 +654,28 @@ function convite(){
     ocupado = false; convite();
   };
 }
+/* Primeira vez no celular: convite em destaque, uma vez para instalar e uma para os avisos. Depois fica só a faixa pequena. */
+function boasVindas(){
+  const sim = $("#convite .sim"), caixa = $("#boas");
+  if (!celular || !sim || aberto || document.querySelector(".namebox.open")) return;
+  const inst = !instalado() && !store.get("instalado", false) && !adiado("instalar"), k = inst ? "instalar" : "avisar";
+  if (store.get("boas-" + k, 0)) return;
+  store.set("boas-" + k, Date.now());
+  const li = (n, b, t) => "<li><i>" + n + "</i><span><b>" + b + "</b>" + t + "</span></li>";
+  caixa.firstElementChild.innerHTML = '<img src="icones/icone-192.png" alt=""><h3 id="boasT">' + (inst ? "Deixe o " + esc(APP) + " no seu celular" : "Falta só ativar os avisos") + "</h3><p>" +
+    (inst ? "É por aqui que você vê e aprova os posts antes de irem ao ar." : "O celular avisa quando chegar post novo para você aprovar, e só.") + "</p>" +
+    (inst && CONFIG.push ? "<ul>" + li(1, "Coloque na tela inicial", "Abre com um toque, como um app.") + li(2, "Ative os avisos", ios ? "Abra pelo ícone novo e toque em Ativar." : "O celular avisa quando chegar post novo.") + "</ul>" : "") +
+    '<button class="btn pri">' + (inst ? "Colocar na tela inicial" : "Ativar avisos") + '</button><button class="nao">Agora não, ver os posts</button>';
+  const fecha = () => caixa.classList.remove("open");
+  caixa.querySelector(".nao").onclick = fecha;
+  caixa.querySelector(".pri").onclick = () => { fecha(); const b = $("#convite .sim"); if (b) b.click(); };
+  caixa.classList.add("open"); caixa.focus({ preventScroll: true });
+}
+$("#boas").addEventListener("click", e => { if (e.target.id === "boas") e.target.classList.remove("open"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#boas").classList.remove("open"); });
+setTimeout(boasVindas, 1500);
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); instalar = e; convite(); });
-addEventListener("appinstalled", () => { instalar = null; store.set("instalado", true); convite(); });
+addEventListener("appinstalled", () => { instalar = null; store.set("instalado", true); convite(); setTimeout(boasVindas, 1200); });
 if (temSW) navigator.serviceWorker.register("sw.js").then(() => { if (temPush() && Notification.permission === "granted" && store.get("aviso", "")) return inscrever().then(convite); }).catch(() => {});
 convite();
 
