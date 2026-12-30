@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Aprovação de posts</title>
+<title>Check Cely</title>
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icones/favicon-48.png">
@@ -384,7 +384,7 @@ function render(){
   }
   const lote = loteAtual(), total = lote.length, ok = lote.filter(p => statusOf(p).status === "aprovado").length, falta = total - ok;
   if ((LOCAL || carregou) && navigator.setAppBadge) (pend.length ? navigator.setAppBadge(pend.length) : navigator.clearAppBadge()).catch(() => {});
-  document.title = (pend.length ? "(" + pend.length + ") " : "") + "Aprovação · " + CONFIG.nome;
+  document.title = (pend.length ? "(" + pend.length + ") " : "") + ((CONFIG.app && CONFIG.app.nome) || "Dá um Check");
   const ring = $("#ring"); ring.classList.toggle("live", ps > 0);
   ring.onclick = ps > 0 ? () => { const s = pendentes("story")[0]; if (s) abrir(s.id, 0); } : null;
 
