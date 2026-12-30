@@ -22,6 +22,17 @@ export const permitido = u => { try { const x = new URL(u); return x.protocol ==
 export function mensagem(nome, n) {
   return { title: nome, body: "Dá um check: " + (n === 1 ? "1 post novo esperando você" : n + " posts novos esperando você"), total: n, tag: "posts-novos" };
 }
+// Resposta do cliente (aprovou, pediu ajuste, comentou): vai só para os aparelhos da equipe.
+export function resposta(dados, quando, posts, nome, equipe) {
+  const t = Date.parse(quando); if (!t) return null;
+  const perto = l => (l || []).map(x => ({ x, d: Math.abs(Date.parse(x.ts) - t) })).filter(o => o.d < 1000).sort((a, b) => a.d - b.d)[0];
+  const a = perto(dados.aprovacoes), c = perto(dados.comentarios), r = !c || (a && a.d <= c.d) ? a : c;
+  if (!r || r.x.equipe || r.x.nome === equipe) return null;
+  const x = r.x, quem = x.nome || "Cliente", p = posts.find(q => q.id === x.post), post = p && p.formato && p.data ? `${p.formato} de ${p.data.slice(8, 10)}/${p.data.slice(5, 7)}` : x.post;
+  if (r === c) return { title: nome, body: `${quem} comentou · ${post}${Number(x.lamina) ? ", lâmina " + Number(x.lamina) : ""}: ${String(x.texto).slice(0, 220)}`, tag: "resposta-" + t };
+  if (x.status !== "aprovado" && x.status !== "ajuste") return null;
+  return { title: nome, body: `${quem} ${x.status === "aprovado" ? "aprovou" : "pediu ajuste"} · ${post}`, tag: "resposta-" + t };
+}
 export function novos(antes, agora) {
   if (!agora.config.lote || antes.config.lote === agora.config.lote) return 0;
   const ja = new Set(antes.posts.map(p => p.id));
@@ -29,12 +40,16 @@ export function novos(antes, agora) {
 }
 
 async function principal() {
-  const { VAPID_PRIVATE, ANTES, EVENTO, PARA, GITHUB_REPOSITORY } = process.env, teste = EVENTO === "workflow_dispatch";
+  const { VAPID_PRIVATE, ANTES, EVENTO, PARA, RESPOSTA, GITHUB_REPOSITORY } = process.env, manual = EVENTO === "workflow_dispatch", teste = manual && !RESPOSTA;
   const agora = ler(readFileSync("index.html", "utf8")), cfg = agora.config, nome = (cfg.app && cfg.app.nome) || cfg.nome;
   if (!VAPID_PRIVATE || !cfg.push) return console.log("Avisos ainda não configurados neste cliente.");
   let msg;
   if (teste) msg = { title: nome, body: "Teste: os avisos estão funcionando.", tag: "teste" };
-  else {
+  else if (manual) {
+    const d = await (await fetch(cfg.scriptUrl + "?chave=" + encodeURIComponent(cfg.chave))).json();
+    msg = resposta(d, RESPOSTA, agora.posts, nome, cfg.equipe || "Rafael Dias");
+    if (!msg) return console.log("Resposta não encontrada ou da própria equipe: nada a avisar.");
+  } else {
     let antes = { config: {}, posts: [] };
     try { antes = ler(execFileSync("git", ["show", ANTES + ":index.html"], { encoding: "utf8", maxBuffer: 5e7 })); } catch { return console.log("Sem versão anterior para comparar: nada a avisar."); }
     const n = novos(antes, agora);
@@ -58,7 +73,7 @@ async function principal() {
     let d; try { d = abrir(cifra, VAPID_PRIVATE.trim()); } catch { continue; }   // não é deste cliente ou está corrompido
     if (!d.sub || !permitido(d.sub.endpoint) || vistos.has(d.sub.endpoint)) continue;
     vistos.add(d.sub.endpoint);
-    if (teste && PARA !== "todos" && !d.equipe) continue;
+    if ((RESPOSTA || (teste && PARA !== "todos")) && !d.equipe) continue;
     try { await webpush.sendNotification(d.sub, JSON.stringify(msg), { TTL: 259200, urgency: "high" }); ok++; }
     catch (e) { if (e.statusCode === 404 || e.statusCode === 410) sairam++; else { falhas++; console.log("Falha no envio, código " + (e.statusCode || "sem resposta")); } }
   }

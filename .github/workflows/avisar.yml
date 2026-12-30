@@ -11,10 +11,14 @@ on:
         type: choice
         options: [equipe, todos]
         default: equipe
+      resposta:
+        description: "Deixe vazio. O script preenche com a hora da resposta do cliente"
+        type: string
+        default: ""
 permissions:
   contents: read
 concurrency:
-  group: avisar
+  group: avisar-${{ inputs.resposta || 'posts' }}
   cancel-in-progress: false
 jobs:
   avisar:
@@ -32,3 +36,4 @@ jobs:
           ANTES: ${{ github.event.before }}
           EVENTO: ${{ github.event_name }}
           PARA: ${{ inputs.para }}
+          RESPOSTA: ${{ inputs.resposta }}
