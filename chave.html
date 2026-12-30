@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Dá um Check: chave dos avisos</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:620px;margin:0 auto;padding:32px 20px;color:#1c1c1c}h1{font-size:24px;margin:0 0 8px}section{border:1px solid #ddd;border-radius:14px;padding:18px;margin:18px 0}h2{font-size:17px;margin:0 0 6px}p{margin:0 0 12px;color:#434343}button{font:600 15px system-ui;padding:12px 18px;border:0;border-radius:10px;background:#1c1c1c;color:#fff;cursor:pointer}code{display:block;word-break:break-all;background:#f3f3f3;border-radius:8px;padding:10px;margin-bottom:12px;font-size:14px}.r{border-color:#e0245e;background:#fff5f7}</style></head><body>
+<h1>Chave dos avisos</h1><p>Uma por cliente. As duas partes são criadas aqui no seu navegador e não são enviadas a lugar nenhum. Se fechar a página, elas somem.</p>
+<button id="g">Criar as chaves</button>
+<div id="o" hidden><section class="r"><h2>1. Chave secreta</h2><p>Cole só no GitHub do cliente, no segredo <b>VAPID_PRIVATE</b>. Não mande para ninguém, nem na conversa com o Claude.</p><button data-c="s">Copiar a secreta</button></section>
+<section><h2>2. Chave pública</h2><p>Esta pode ir na conversa com o Claude.</p><code id="p"></code><button data-c="p">Copiar a pública</button></section></div>
+<script>
+const b=u=>btoa(String.fromCharCode(...new Uint8Array(u))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");let k={};
+document.getElementById("g").onclick=async e=>{const c=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign"]);k={s:(await crypto.subtle.exportKey("jwk",c.privateKey)).d,p:b(await crypto.subtle.exportKey("raw",c.publicKey))};document.getElementById("p").textContent=k.p;document.getElementById("o").hidden=false;e.target.hidden=true};
+document.querySelectorAll("[data-c]").forEach(x=>x.onclick=async()=>{await navigator.clipboard.writeText(k[x.dataset.c]);const t=x.textContent;x.textContent="Copiada";setTimeout(()=>x.textContent=t,1500)});
+</script></body></html>
